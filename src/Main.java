@@ -30,30 +30,44 @@ public class Main {
                 default -> System.out.println("Menu tidak dikenal.");
             }
         }
-        System.out.println("Total tiket terjual: " + Tiket.getJumlahTiket());
+        System.out.println("Total tiket dibuat: " + Tiket.getJumlahTiket());
         sc.close();
     }
 
     private static Tiket buatTiket(Scanner sc) {
-        System.out.print("Jenis tiket (1. VIP / 2. Reguler): ");
-        String jenis = sc.nextLine().trim();
+        String jenis;
+        while (true) {
+            System.out.print("Jenis tiket (1. VIP / 2. Reguler): ");
+            jenis = sc.nextLine().trim();
+            if (jenis.equals("1") || jenis.equals("2")) {
+                break;
+            }
+            System.out.println("Pilihan tidak valid! Masukkan 1 untuk VIP atau 2 untuk Reguler.");
+        }
 
-        System.out.print("Nama penonton : ");
-        String nama = sc.nextLine().trim();
-        System.out.print("No HP         : ");
-        String noHP = sc.nextLine().trim();
+        String nama = bacaTeks(sc, "Nama penonton : ");
+        String noHP = bacaTeks(sc, "No HP         : ");
 
         String kode = String.format("T%03d", Tiket.getJumlahTiket() + 1);
         double harga = bacaHarga(sc);
 
         if (jenis.equals("1")) {
-            System.out.print("Fasilitas VIP : ");
-            String fasilitas = sc.nextLine().trim();
+            String fasilitas = bacaTeks(sc, "Fasilitas VIP : ");
             return new TiketVIP(kode, new VIP(nama, noHP, fasilitas), harga);
         }
-        System.out.print("Zona reguler  : ");
-        String zona = sc.nextLine().trim();
+        String zona = bacaTeks(sc, "Zona reguler  : ");
         return new TiketReguler(kode, new Reguler(nama, noHP, zona), harga);
+    }
+
+    private static String bacaTeks(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String teks = sc.nextLine().trim();
+            if (!teks.isEmpty()) {
+                return teks;
+            }
+            System.out.println("Tidak boleh kosong, isi dulu ya!");
+        }
     }
 
     private static double bacaHarga(Scanner sc) {

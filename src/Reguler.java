@@ -7,6 +7,10 @@ public class Reguler extends Penonton {
         this.zona = zona;
     }
 
+    public String getZona() {
+        return zona;
+    }
+
     @Override
     public String getKategori() {
         return "Reguler";
